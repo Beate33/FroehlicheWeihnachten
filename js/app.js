@@ -105,6 +105,16 @@
     zu() { window.removeEventListener('keydown', this.runter); window.removeEventListener('keyup', this.hoch); window.removeEventListener('blur', this.weg); if (this.fensterZu) this.fensterZu(); this.laeufer.weg(); this.laeufer = null; },
   };
 
+  /* ---------- Gruß beim ersten Öffnen ---------- */
+  function gruss() {
+    const merker = 'pixel-baukasten-gruss';
+    try { if (localStorage.getItem(merker)) return; } catch (e) { /* kein Speicher erlaubt: Gruß einfach zeigen */ }
+    // Gilt erst als gelesen, wenn der Knopf gedrückt wurde
+    const zu = PB.fenster('Lieber Nick,', h('div', {}, h('p', {}, 'Ich wünsche dir von Herzen alles Liebe und bin dankbar für dich.'), h('p', { class: 'von' }, 'In Liebe', h('br'), 'Mama'),
+      PB.knopf('Los geht’s', 'spielen', () => { try { localStorage.setItem(merker, '1'); } catch (e) { /* egal */ } zu(); }, 'gelb')), 'gruss');
+    document.querySelector('dialog.gruss').addEventListener('cancel', (e) => e.preventDefault());
+  }
+
   /* ---------- Wege ---------- */
   let jetzt = null;
   PB.geh = (ziel) => { if (location.hash.slice(1) === ziel) weiche(); else location.hash = ziel; };
@@ -117,5 +127,5 @@
     window.scrollTo(0, 0);
   }
   if (PB.buehne.fehler) wirt.append(h('p', { class: 'fehler' }, 'Dieser Browser kann hier kein 3D zeigen. Probier es mit einem aktuellen Chrome, Firefox, Edge oder Safari.'));
-  else { window.addEventListener('hashchange', weiche); weiche(); }
+  else { window.addEventListener('hashchange', weiche); weiche(); gruss(); }
 })();

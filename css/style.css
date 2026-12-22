@@ -45,7 +45,8 @@ p{margin:0}
 .kartenbild{border:0;padding:0;border-bottom:3px solid var(--tinte);display:block}
 .kartenbild img{display:block;width:100%;aspect-ratio:1.6;object-fit:contain}
 .figuren .kartenbild img{aspect-ratio:1.35}
-.karte .knopf{padding-inline:11px}
+.karte .reihe{gap:10px;padding:14px 12px}
+.karte .knopf{padding-inline:9px;gap:6px}
 .karte.neu{align-items:center;justify-content:center;gap:12px;min-height:180px;background:#eaf5e2;font:400 27px var(--pixel)}
 .karte.neu:hover{background:#d9efca}
 .karte.neu .symbol{width:40px;height:40px;color:var(--wiese)}
@@ -147,6 +148,13 @@ p{margin:0}
 #hinweis{position:fixed;z-index:9;left:50%;top:78px;transform:translateX(-50%);background:var(--tinte);color:#fff;padding:12px 18px;font-weight:700;width:max-content;max-width:calc(100vw - 40px);text-align:center;pointer-events:none}
 .fehler{padding:40px 24px;font-size:20px}
 
+/* Gruß als Geschenk: rotes Papier, gelbes Band */
+.fenster.gruss{padding:92px 28px 30px;color:#fff;text-align:center;background:linear-gradient(var(--gelb),var(--gelb)) 50% 0/28px 64px no-repeat,linear-gradient(var(--tinte),var(--tinte)) 0 64px/100% 3px no-repeat,linear-gradient(#c93020,#c93020) 0 0/100% 64px no-repeat,var(--rot2)}
+.gruss h2{font-size:46px}
+.gruss p{font-size:21px;line-height:1.45;text-wrap:balance}
+.gruss .von{font:400 30px/1.15 var(--pixel);color:#ffe08a;margin:22px 0 26px}
+.gruss .knopf{color:var(--tinte)}
+
 @media (max-width:1180px){
  .werk span{display:none}.werk{padding-inline:14px}
  .flaechen{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 210px}
@@ -175,7 +183,6 @@ p{margin:0}
  .bildteil{grid-template-columns:1fr;gap:14px}.bildvorschau{max-width:210px;margin:auto}
  .spielkopf{gap:14px}.spielkopf .knopf span{display:none}
  .seiten button{font-size:19px}
- .karte .reihe{gap:10px;padding:14px 12px}.karte .knopf{padding-inline:9px;gap:6px}
  .arten{gap:14px}
 }
 /* Handy quer */

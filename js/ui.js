@@ -8,6 +8,7 @@
     const e = document.createElement(tag);
     for (const k in a || {}) {
       const v = a[k];
+      if (k.startsWith('aria-') && typeof v === 'boolean') { e.setAttribute(k, String(v)); continue; } // aria braucht "true"/"false" als Text
       if (v === undefined || v === null || v === false) continue;
       if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
       else if (k === 'class') e.className = v;

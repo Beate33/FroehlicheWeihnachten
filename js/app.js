@@ -67,7 +67,7 @@
       const hud = { leben: (a) => { fuell.style.width = a * 100 + '%'; }, text: (t) => { text.textContent = t; }, start: (t) => { ansage.textContent = t; ansage.hidden = !t; } };
       const knubbel = h('i'), kreuz = h('div', { class: 'stick' }, knubbel), bS = PB.knopf('', 'sprung', null, 'rund hell', { 'aria-label': 'Springen' }), bH = PB.knopf('', 'schwert', null, 'rund gelb', { 'aria-label': 'Zuschlagen' });
       const hilfe = h('div', { class: 'hilfe' }, kampf ? 'Pfeiltasten: laufen · Leertaste: springen · X oder Mausklick: zuschlagen' : 'Pfeiltasten: lenken');
-      const buehne = h('div', { class: 'buehne himmel spielfeld' }, h('div', { class: 'spielkopf' }, PB.knopf('Bauen', 'stift', () => PB.geh('level/' + g.id), 'hell', { 'aria-label': 'Zurück zum Bauen' }), kampf && leben, text), ansage, kampf && kreuz, kampf && h('div', { class: 'daumen' }, bS, bH), hilfe);
+      const buehne = h('div', { class: 'buehne himmel spielfeld' }, h('div', { class: 'spielkopf' }, PB.knopf('Übersicht', 'pfeil', () => PB.geh(''), 'hell', { 'aria-label': 'Zurück zur Übersicht' }), PB.knopf('Bauen', 'stift', () => PB.geh('level/' + g.id), 'hell', { 'aria-label': 'Zurück zum Bauen' }), kampf && leben, text), ansage, kampf && kreuz, kampf && h('div', { class: 'daumen' }, bS, bH), hilfe);
       wo.append(buehne);
       const modus = { szene: PB.neueSzene(g.n), cam: new T.PerspectiveCamera(36, 1, 0.5, 200), passt: () => laeufer && laeufer.passt(), bild: (dt) => {
         if (!laeufer) return false; if (zu) return laeufer.bild(dt, ruhe); return laeufer.bild(dt, ein);
@@ -76,7 +76,7 @@
       const an = (...k) => (k.some((x) => tasten.has(x)) ? 1 : 0);
       const ein = { get x() { return an('ArrowRight', 'KeyD') - an('ArrowLeft', 'KeyA') || stick.x; }, get z() { return an('ArrowDown', 'KeyS') - an('ArrowUp', 'KeyW') || stick.z; }, springen: () => { const s = sprung; sprung = false; return s; }, schlagen: () => { const s = hieb; hieb = false; return s; } };
       const ende = (gut) => {
-        zu = PB.fenster(gut ? 'Geschafft!' : 'Autsch!', h('div', {}, h('p', {}, gut ? 'Du hast „' + g.name + '“ gewonnen.' : 'Versuch es gleich nochmal oder bau dir den Platz leichter.'), h('div', { class: 'reihe' }, PB.knopf('Bauen', 'stift', () => { zu(); PB.geh('level/' + g.id); }, 'hell'), PB.knopf('Nochmal', 'spielen', () => { zu(); los(); }, 'gelb'))), gut ? 'gut' : 'schade');
+        zu = PB.fenster(gut ? 'Geschafft!' : 'Autsch!', h('div', {}, h('p', {}, gut ? 'Du hast „' + g.name + '“ gewonnen.' : 'Versuch es gleich nochmal oder bau dir den Platz leichter.'), h('div', { class: 'reihe' }, PB.knopf('Zur Übersicht', 'pfeil', () => { zu(); PB.geh(''); }, 'hell'), PB.knopf('Bauen', 'stift', () => { zu(); PB.geh('level/' + g.id); }, 'hell'), PB.knopf('Nochmal', 'spielen', () => { zu(); los(); }, 'gelb'))), gut ? 'gut' : 'schade');
         const d = document.querySelector('dialog.fenster'); d.addEventListener('cancel', () => setTimeout(los)); this.fensterZu = zu; d.querySelector('.gelb').focus();
       };
       const los = () => { if (laeufer) laeufer.weg(); zu = null; this.fensterZu = null; sprung = hieb = false; laeufer = new (kampf ? PB.Kampf : PB.Snake)(g, modus, hud, ende); this.laeufer = laeufer; PB.buehne.groesse(); };
